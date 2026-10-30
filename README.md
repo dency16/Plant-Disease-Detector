@@ -20,20 +20,31 @@ Plant-Disease-Detector/
 │   ├── .env.example          # Environment variables template
 │   └── README.md
 │
-└── frontend/                 # React Application (Vite)
-    ├── src/
-    │   ├── components/
-    │   │   ├── Header.jsx           # Top navigation & backend status indicator
-    │   │   ├── ImageUpload.jsx      # Drag & drop image upload with preview
-    │   │   └── PredictionResult.jsx # Diagnosis & recommendation display
-    │   ├── services/
-    │   │   └── api.js               # API service connecting to FastAPI backend
-    │   ├── App.jsx                  # Main application state & layout
-    │   ├── App.css                  # UI styling
-    │   └── main.jsx                 # React root mount
-    ├── package.json          # Node dependencies & scripts
-    ├── vite.config.js        # Vite dev server & proxy settings
-    └── README.md
+├── frontend/                 # React Application (Vite)
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Header.jsx           # Top navigation & backend status indicator
+│   │   │   ├── ImageUpload.jsx      # Drag & drop image upload with preview
+│   │   │   └── PredictionResult.jsx # Diagnosis & recommendation display
+│   │   ├── services/
+│   │   │   └── api.js               # API service connecting to FastAPI backend
+│   │   ├── App.jsx                  # Main application state & layout
+│   │   ├── App.css                  # UI styling
+│   │   └── main.jsx                 # React root mount
+│   ├── package.json          # Node dependencies & scripts
+│   ├── vite.config.js        # Vite dev server & proxy settings
+│   └── README.md
+│
+├── ml/                       # Machine Learning & Dataset Pipeline
+│   ├── dataset_loader.py     # Loader script for Hugging Face image-text dataset
+│   └── requirements.txt      # Training & dataset dependencies
+│
+├── docs/                     # Project Documentation & Specifications
+│   └── PRD.md                # PlantCare AI Product Requirements Document
+│
+├── PRD.md                    # Root PRD copy
+├── .gitignore
+└── README.md
 ```
 
 ---
