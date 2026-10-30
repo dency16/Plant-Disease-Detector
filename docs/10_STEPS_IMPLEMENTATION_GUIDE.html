@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PlantCare AI - 10-Step Implementation Guide</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 15mm 18mm 15mm;
+      @bottom-right {
+        content: counter(page);
+      }
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.5;
+      font-size: 10pt;
+      background: #ffffff;
+    }
+
+    .cover {
+      page-break-after: always;
+      padding: 60px 20px 40px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 85vh;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 9pt;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+    }
+
+    h1.project-title {
+      font-size: 26pt;
+      font-weight: 800;
+      color: #14532d;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      font-size: 13pt;
+      color: #475569;
+      margin-bottom: 35px;
+      font-weight: 500;
+    }
+
+    .meta-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px 25px;
+      text-align: left;
+      max-width: 580px;
+      margin: 0 auto 35px auto;
+    }
+
+    .meta-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 9.5pt;
+    }
+
+    .meta-item:last-child {
+      border-bottom: none;
+    }
+
+    .meta-label {
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .meta-value {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .overview-text {
+      max-width: 580px;
+      margin: 0 auto;
+      font-size: 10pt;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    /* Content styling */
+    .page-break {
+      page-break-before: always;
+    }
+
+    .step-card {
+      margin-bottom: 24px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px 20px;
+      page-break-inside: avoid;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+
+    .step-number {
+      background: #15803d;
+      color: #ffffff;
+      font-size: 10pt;
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .step-goal {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: #166534;
+      background: #f0fdf4;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      border-left: 3px solid #15803d;
+    }
+
+    .step-section-title {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 10px 0 4px 0;
+    }
+
+    ul.task-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin-bottom: 10px;
+    }
+
+    ul.task-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 5px;
+      font-size: 9.2pt;
+      color: #334155;
+    }
+
+    ul.task-list li::before {
+      content: "☐";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #15803d;
+      font-weight: bold;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8.5pt;
+      margin: 8px 0;
+      overflow-x: auto;
+      line-height: 1.4;
+    }
+
+    .deliverable-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 12px;
+      margin-top: 8px;
+      font-size: 8.5pt;
+      color: #475569;
+    }
+
+    .deliverable-box strong {
+      color: #0f172a;
+    }
+
+    .section-header {
+      border-bottom: 2px solid #15803d;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      font-size: 15pt;
+      color: #14532d;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="cover">
+    <div>
+      <span class="badge">Implementation Roadmap</span>
+      <h1 class="project-title">PlantCare AI</h1>
+      <p class="subtitle">10-Step End-to-End Implementation Blueprint</p>
+    </div>
+
+    <div class="meta-box">
+      <div class="meta-item">
+        <span class="meta-label">Project Name:</span>
+        <span class="meta-value">Plant Disease Diagnostic System</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Target Dataset:</span>
+        <span class="meta-value">Rady10/Plant-Dieseaes-Image-Text-Pairs-Classified</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Dataset Provider:</span>
+        <span class="meta-value">Hugging Face Datasets</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Backend Stack:</span>
+        <span class="meta-value">Python 3.10+ • FastAPI • Uvicorn • Pillow</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Frontend Stack:</span>
+        <span class="meta-value">React 18 • Vite • Lucide Icons • CSS Modules</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">AI / ML Engine:</span>
+        <span class="meta-value">MobileNetV2 Transfer Learning (TensorFlow/PyTorch)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Execution Strategy:</span>
+        <span class="meta-value">Sequential 10-Step Milestones</span>
+      </div>
+    </div>
+
+    <p class="overview-text">
+      This blueprint guides you step-by-step through setting up your environment, streaming and preprocessing 
+      the multimodal Hugging Face dataset, training the classifier, building the FastAPI inference service, 
+      crafting the interactive React UI, and performing production verification.
+    </p>
+  </div>
+
+  <!-- STEPS 1 & 2 -->
+  <div class="page-break">
+    <h2 class="section-header">Phase 1: Environment & Dataset Exploration</h2>
+
+    <!-- Step 1 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">1</div>
+        <div class="step-title">Environment Setup & Toolchain Configuration</div>
+      </div>
+      <div class="step-goal">
+        Goal: Prepare development tooling, Python virtual environments, and Node package managers.
+      </div>
+      <div class="step-section-title">Key Actions:</div>
+      <ul class="task-list">
+        <li>Install Python 3.10+ and Node.js v18+ LTS on your local machine.</li>
+        <li>Set up a dedicated virtual environment inside <code>backend/venv</code>.</li>
+        <li>Install backend requirements: <code>pip install -r backend/requirements.txt</code>.</li>
+        <li>Install ML pipeline packages: <code>pip install -r ml/requirements.txt</code>.</li>
+        <li>Install frontend dependencies: <code>cd frontend &amp;&amp; npm install</code>.</li>
+      </ul>
+      <div class="code-box">
+# Backend environment setup
+cd backend && python -m venv venv
+venv\Scripts\activate          # On Windows
+pip install -r requirements.txt
+      </div>
+      <div class="deliverable-box">
+        <strong>Milestone Deliverable:</strong> Operational local runtime for both Python and Node with dependencies installed without version conflicts.
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">2</div>
+        <div class="step-title">Dataset Acquisition & Multimodal Inspection</div>
+      </div>
+      <div class="step-goal">
+        Goal: Stream and analyze the <code>Rady10/Plant-Dieseaes-Image-Text-Pairs-Classified</code> dataset from Hugging Face.
+      </div>
+      <div class="step-section-title">Key Actions:</div>
+      <ul class="task-list">
+        <li>Authenticate or test connectivity to Hugging Face using <code>huggingface_hub</code>.</li>
+        <li>Execute <code>ml/dataset_loader.py</code> with <code>streaming=True</code> to inspect records without exhausting local disk space.</li>
+        <li>Analyze schema: inspect image channels (RGB), resolutions, label strings, and paired textual descriptions (symptoms, remedies).</li>
+        <li>Extract and catalog the unique supported plant-disease classes (e.g. Tomato Late Blight, Potato Early Blight).</li>
+      </ul>
+      <div class="code-box">
+from datasets import load_dataset
+dataset = load_dataset("Rady10/Plant-Dieseaes-Image-Text-Pairs-Classified", split="train", streaming=True)
+sample = next(iter(dataset))
+print(sample.keys())  # Inspect image, label, and symptom descriptions
+      </div>
+      <div class="deliverable-box">
+        <strong>Milestone Deliverable:</strong> Documented list of supported crop species, disease classes, and confirmation of successful image/text streaming.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEPS 3 & 4 -->
+  <div class="page-break">
+    <h2 class="section-header">Phase 2: Data Preprocessing & Model Architecture</h2>
+
+    <!-- Step 3 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">3</div>
+        <div class="step-title">Data Preprocessing & Augmentation Pipeline</div>
+      </div>
+      <div class="step-goal">
+        Goal: Transform raw images into standardized numerical tensors and prevent cross-split data leakage.
+      </div>
+      <div class="step-section-title">Key Actions:</div>
+      <ul class="task-list">
+        <li>Split dataset into Train (70%), Validation (15%), and Held-out Test (15%) partitions.</li>
+        <li>Standardize all images to <code>224 x 224</code> pixels with 3 RGB color channels.</li>
+        <li>Normalize pixel values according to MobileNetV2 specification (scaled between <code>[-1, 1]</code> or <code>[0, 1]</code>).</li>
+        <li>Apply realistic data augmentation to training data only: random horizontal/vertical flips, subtle rotation (&plusmn;15&deg;), and brightness jitter.</li>
+        <li>Serialize the label-to-index mapping dictionary into <code>ml/class_names.json</code>.</li>
+      </ul>
+      <div class="deliverable-box">
+        <strong>Milestone Deliverable:</strong> Clean preprocessing function ready for both training and real-time backend API inference.
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">4</div>
+        <div class="step-title">AI Model Architecture: MobileNetV2 Transfer Learning</div>
+      </div>
+      <div class="step-goal">
+        Goal: Build a high-accuracy, lightweight convolutional neural network leveraging ImageNet pretrained weights.
+      </div>
+      <div class="step-section-title">Key Actions:</div>
+      <ul class="task-list">
+        <li>Load MobileNetV2 backbone without top classification layers (<code>include_top=False, weights='imagenet'</code>).</li>
+        <li>Freeze backbone weights to preserve pretrained feature detectors (edges, textures, leaf veins).</li>
+        <li>Append custom classification head: GlobalAveragePooling2D &rarr; Dropout (0.25) &rarr; Dense Softmax layer matching class count.</li>
+        <li>Compile with Adam optimizer (<code>lr=1e-3</code>) and Categorical Cross-Entropy loss.</li>
+      </ul>
+      <div class="code-box">
+base_model = tf.keras.applications.MobileNetV2(input_shape=(224, 224, 3), include_top=False, weights='imagenet')
+base_model.trainable = False
+model = tf.keras.Sequential([
+    base_model,
+    tf.keras.layers.GlobalAveragePooling2D(),
+    tf.keras.layers.Dropout(0.25),
+    tf.keras.layers.Dense(NUM_CLASSES, activation='softmax')
+])
+      </div>
+      <div class="deliverable-box">
+        <strong>Milestone Deliverable:</strong> Compiled neural network ready for feature-head training.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEPS 5 & 6 -->
+  <div class="page-break">
+    <h2 class="section-header">Phase 3: Model Training & Knowledge Base</h2>
+
+    <!-- Step 5 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">5</div>
+        <div class="step-title">Model Training, Fine-Tuning & Evaluation</div>
+      </div>
+      <div class="step-goal">
+        Goal: Train classification head, fine-tune top layers, and validate generalization performance.
+      </div>
+      <div class="step-section-title">Key Actions:</div>
+      <ul class="task-list">
+        <li>Train initial classification head for 10&ndash;15 epochs monitoring validation accuracy and loss.</li>
+        <li>Incorporate <code>EarlyStopping</code> and <code>ModelCheckpoint</code> saving only the best weights.</li>
+        <li>Unfreeze the top 20&ndash;30 layers of MobileNetV2 and fine-tune with a low learning rate (<code>1e-5</code>).</li>
+        <li>Evaluate final model on the held-out test split: compute Accuracy, Precision, Recall, and Confusion Matrix.</li>
+        <li>Save the final model artifact to <code>backend/models/plant_disease_model.keras</code>.</li>
+      </ul>
+      <div class="deliverable-box">
+        <strong>Milestone Deliverable:</strong> Evaluated model artifact achieving &gt;90% test accuracy on test data with exported weights.
+      </div>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">6</div>
+        <div class="step-title">Disease Advisory Knowledge Base Extraction</div>
+      </div>
+      <div class="step-goal">
+        Goal: Structure the paired text from the Hugging Face dataset into a queryable disease advisory dictionary.
+      </div>
+      <div class="step-section-title">Key Actions:</div>
+      <ul class="task-list">
+        <li>Extract symptom descriptions and remedies paired with each class in the dataset.</li>
+        <li>Curate a structured JSON database in <code>backend/app/disease_info.json</code>.</li>
+        <li>Map each class to: Plant Name, Condition Name, Severity, Description, and Actionable Steps (Organic & Chemical).</li>
+        <li>Add fallback response for low-confidence inferences (&lt;70% confidence score).</li>
+      </ul>
+      <div class="deliverable-box">
+        <strong>Milestone Deliverable:</strong> <code>disease_info.json</code> ready to enrich model predictions with practical agricultural advice.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEPS 7 & 8 -->
+  <div class="page-break">
+    <h2 class="section-header">Phase 4: Full-Stack Implementation</h2>
+
+    <!-- Step 7 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">7</div>
+        <div class="step-title">FastAPI Backend & Inference Endpoint</div>
+      </div>
+      <div class="step-goal">
+        Goal: Expose high-performance RESTful API endpoints for image validation and real-time model inference.
+      </div>
+      <div class="step-section-title">Key Actions:</div>
+      <ul class="task-list">
+        <li>Load model weights once on startup in <code>app/services/detector.py</code> (singleton pattern).</li>
+        <li>Implement <code>POST /api/predict</code> accepting multipart image uploads (JPEG/PNG/WEBP).</li>
+        <li>Validate byte integrity with Pillow to reject corrupted files or malicious payloads.</li>
+        <li>Run image preprocessing &rarr; <code>model.predict()</code> &rarr; lookup advisory from <code>disease_info.json</code>.</li>
+        <li>Implement <code>GET /api/health</code> and <code>GET /api/supported-plants</code>.</li>
+      </ul>
+      <div class="code-box">
+# Test the API using curl
+curl -X POST "http://127.0.0.1:8000/api/predict" \
+     -H "accept: application/json" \
+     -F "file=@sample_leaf.jpg;type=image/jpeg"
+      </div>
+      <div class="deliverable-box">
+        <strong>Milestone Deliverable:</strong> Fully operational backend tested via Swagger UI (<code>http://localhost:8000/docs</code>).
+      </div>
+    </div>
+
+    <!-- Step 8 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">8</div>
+        <div class="step-title">React UI & Interactive Frontend Components</div>
+      </div>
+      <div class="step-goal">
+        Goal: Build a clean, responsive web application connecting user uploads with backend diagnosis.
+      </div>
+      <div class="step-section-title">Key Actions:</div>
+      <ul class="task-list">
+        <li>Implement drag-and-drop file upload zone with immediate client-side preview in <code>ImageUpload.jsx</code>.</li>
+        <li>Build <code>PredictionResult.jsx</code> displaying: Disease Name, Plant, Confidence Score Bar, Severity Badge, and Treatment Advice.</li>
+        <li>Integrate live backend health indicator in <code>Header.jsx</code>.</li>
+        <li>Handle all UI states: Initial, Image Selected, Analyzing (Spinner), Result Card, and Error Banner.</li>
+        <li>Configure Vite reverse-proxy in <code>vite.config.js</code> routing <code>/api</code> requests to port 8000.</li>
+      </ul>
+      <div class="deliverable-box">
+        <strong>Milestone Deliverable:</strong> Responsive, user-friendly frontend communicating seamlessly with FastAPI.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEPS 9 & 10 -->
+  <div class="page-break">
+    <h2 class="section-header">Phase 5: Verification & Production Deployment</h2>
+
+    <!-- Step 9 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">9</div>
+        <div class="step-title">System Integration, Edge Cases & Uncertainty Handling</div>
+      </div>
+      <div class="step-goal">
+        Goal: Rigorously verify system stability against invalid inputs, low confidence, and unexpected images.
+      </div>
+      <div class="step-section-title">Key Actions:</div>
+      <ul class="task-list">
+        <li>Verify end-to-end flow: Upload photo &rarr; Model prediction &rarr; Render symptoms and recommendations.</li>
+        <li>Test invalid inputs: renamed text files (.txt &rarr; .jpg), corrupted files, and non-plant photos.</li>
+        <li>Verify low confidence handling: scores &lt;70% must display caution alert advising expert review.</li>
+        <li>Ensure non-diagnostic disclaimer is prominently displayed on all prediction results.</li>
+        <li>Test cross-device responsiveness across desktop, tablet, and mobile viewport sizes.</li>
+      </ul>
+      <div class="deliverable-box">
+        <strong>Milestone Deliverable:</strong> Robust application passing all Acceptance Criteria defined in Section 11 of the PRD.
+      </div>
+    </div>
+
+    <!-- Step 10 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">10</div>
+        <div class="step-title">Production Build, Deployment & Portfolio Documentation</div>
+      </div>
+      <div class="step-goal">
+        Goal: Package the application, deploy to hosting, and publish documentation for portfolio presentation.
+      </div>
+      <div class="step-section-title">Key Actions:</div>
+      <ul class="task-list">
+        <li>Create optimized production build of the frontend: <code>npm run build</code>.</li>
+        <li>Configure production environment variables (<code>CORS_ORIGINS</code>, <code>VITE_API_URL</code>).</li>
+        <li>Deploy backend to Python-compatible cloud host (e.g. Render, Railway, Hugging Face Spaces, or Docker container).</li>
+        <li>Deploy frontend static build to Vercel, Netlify, or GitHub Pages.</li>
+        <li>Finalize project documentation: complete <code>README.md</code> with demo GIFs/screenshots, architecture diagram, and live demo links.</li>
+      </ul>
+      <div class="deliverable-box">
+        <strong>Milestone Deliverable:</strong> Live, publicly accessible web application with GitHub repository ready for internship/job showcase.
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

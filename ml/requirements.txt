@@ -8,3 +8,4 @@ matplotlib>=3.8.0
 tqdm>=4.66.0
 # Machine learning framework (choose TensorFlow or PyTorch depending on environment)
 tensorflow>=2.16.0
+
