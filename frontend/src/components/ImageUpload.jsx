@@ -5,13 +5,19 @@ export default function ImageUpload({ onAnalyze, isLoading }) {
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [dragActive, setDragActive] = useState(false);
+  const [fileError, setFileError] = useState(null);
   const inputRef = useRef(null);
 
   const handleFile = (file) => {
-    if (file && file.type.startsWith('image/')) {
-      setSelectedFile(file);
-      setPreviewUrl(URL.createObjectURL(file));
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setFileError('Please select a valid image file (JPEG, PNG, or WEBP).');
+      return;
     }
+    setFileError(null);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setSelectedFile(file);
+    setPreviewUrl(URL.createObjectURL(file));
   };
 
   const handleDrag = (e) => {
@@ -35,6 +41,7 @@ export default function ImageUpload({ onAnalyze, isLoading }) {
 
   const handleClear = () => {
     setSelectedFile(null);
+    setFileError(null);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setPreviewUrl(null);
     if (inputRef.current) inputRef.current.value = '';
@@ -50,6 +57,12 @@ export default function ImageUpload({ onAnalyze, isLoading }) {
   return (
     <div className="upload-card">
       <form onSubmit={handleSubmit}>
+        {fileError && (
+          <div className="error-banner" role="alert">
+            <p>{fileError}</p>
+          </div>
+        )}
+
         {!previewUrl ? (
           <div
             className={`dropzone ${dragActive ? 'active' : ''}`}
@@ -119,4 +132,3 @@ export default function ImageUpload({ onAnalyze, isLoading }) {
     </div>
   );
 }
-

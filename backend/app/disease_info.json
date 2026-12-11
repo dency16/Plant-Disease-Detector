@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.0.0",
+  "source_dataset": "Rady10/Plant-Dieseaes-Image-Text-Pairs-Classified",
+  "confidence_threshold": 0.7,
+  "classes": {
+    "Black Rot Of Grapes": {
+      "plant": "Grape",
+      "disease": "Black Rot of Grapes",
+      "scientific_name": "Guignardia bidwellii (anamorph: Phyllosticta ampelicida)",
+      "status": "Diseased",
+      "severity": "High",
+      "description": "There are small red brown spots with clear boundaries on the leaves, forming nearly circular lesions, with a gray brown center and black brown edges. This anomaly may be caused by Black rot of grapes.",
+      "visual_symptoms": [
+        "There are small red brown spots with clear boundaries on the leaves, forming nearly circular lesions, with a gray brown center and black brown edges.",
+        "This anomaly may be caused by Black rot of grapes.",
+        "Black rot of grapes mainly occurs on fruits, leaves, petioles, and new shoots."
+      ],
+      "dataset_text_sample": "Through observation, I find that there are small red brown spots with clear boundaries on the leaves, forming nearly circular lesions, with a gray brown center and black brown edges. This anomaly may be caused by Black rot of grapes. Black rot of grapes mainly occurs on fruits, leaves, petioles, and new shoots. After the fruit is damaged, small purple brown spots appear in the early stage of disea...",
+      "remedies": {
+        "organic": [
+          "Apply wettable sulfur or copper-based organic fungicide early in the growing season according to label directions.",
+          "Improve canopy airflow via selective shoot thinning and trellis pruning so foliage dries quickly after rain."
+        ],
+        "sanitation": [
+          "Remove and destroy mummified berries, infected leaves, and lesioned canes during pruning and harvest.",
+          "Clear fallen vineyard debris before spring bud break to reduce overwintering spore inoculum."
+        ],
+        "chemical": [
+          "Consult local viticulture extension guidance for targeted protectant fungicides (e.g., mancozeb or captan) or QoI/DMI rotations during high-risk bloom periods.",
+          "Rotate fungicide FRAC groups to prevent resistance development."
+        ]
+      },
+      "recommendations": [
+        "[Sanitation] Remove and destroy mummified berries, infected leaves, and lesioned canes during pruning and harvest.",
+        "[Sanitation] Clear fallen vineyard debris before spring bud break to reduce overwintering spore inoculum.",
+        "[Organic / Cultural] Apply wettable sulfur or copper-based organic fungicide early in the growing season according to label directions.",
+        "[Organic / Cultural] Improve canopy airflow via selective shoot thinning and trellis pruning so foliage dries quickly after rain.",
+        "[Chemical / Extension] Consult local viticulture extension guidance for targeted protectant fungicides (e.g., mancozeb or captan) or QoI/DMI rotations during high-risk bloom periods.",
+        "[Chemical / Extension] Rotate fungicide FRAC groups to prevent resistance development."
+      ]
+    },
+    "Citrus Greening": {
+      "plant": "Citrus",
+      "disease": "Citrus Greening (Huanglongbing / HLB)",
+      "scientific_name": "Candidatus Liberibacter asiaticus",
+      "status": "Diseased",
+      "severity": "High",
+      "description": "The veins of the leaves are gradually yellowing, and there are also some irregular yellow green patches. This situation may be caused by Citrus greening.",
+      "visual_symptoms": [
+        "The veins of the leaves are gradually yellowing, and there are also some irregular yellow green patches.",
+        "This situation may be caused by Citrus greening.",
+        "The harm of Citrus greening is manifested as root rot, which is symmetrical to the severity of aboveground branches."
+      ],
+      "dataset_text_sample": "For this image, I notice that the veins of the leaves are gradually yellowing, and there are also some irregular yellow green patches. This situation may be caused by Citrus greening. The harm of Citrus greening is manifested as root rot, which is symmetrical to the severity of aboveground branches. In the early stage of branch and leaf disease, the roots do not rot. When the leaves turn yellow an...",
+      "remedies": {
+        "organic": [
+          "Use horticultural mineral oils or neem/insecticidal soaps to help suppress Asian citrus psyllid nymph populations on new flush.",
+          "Support tree vigor with balanced micronutrients (zinc, iron, manganese, boron) to reduce stress symptoms."
+        ],
+        "sanitation": [
+          "Report suspected Huanglongbing cases to your local agricultural extension office immediately; it is a regulated quarantine disease in many regions.",
+          "Remove and safely destroy severely infected trees so they do not serve as inoculum reservoirs, and never propagate budwood from infected trees."
+        ],
+        "chemical": [
+          "Implement area-wide Asian citrus psyllid vector management using extension-approved systemic or foliar insecticides.",
+          "Note that no curative chemical spray eliminates the causal bacterium once a tree is systemically infected."
+        ]
+      },
+      "recommendations": [
+        "[Sanitation] Report suspected Huanglongbing cases to your local agricultural extension office immediately; it is a regulated quarantine disease in many regions.",
+        "[Sanitation] Remove and safely destroy severely infected trees so they do not serve as inoculum reservoirs, and never propagate budwood from infected trees.",
+        "[Organic / Cultural] Use horticultural mineral oils or neem/insecticidal soaps to help suppress Asian citrus psyllid nymph populations on new flush.",
+        "[Organic / Cultural] Support tree vigor with balanced micronutrients (zinc, iron, manganese, boron) to reduce stress symptoms.",
+        "[Chemical / Extension] Implement area-wide Asian citrus psyllid vector management using extension-approved systemic or foliar insecticides.",
+        "[Chemical / Extension] Note that no curative chemical spray eliminates the causal bacterium once a tree is systemically infected."
+      ]
+    },
+    "Corn Rust": {
+      "plant": "Corn (Maize)",
+      "disease": "Corn Rust (Common Maize Rust)",
+      "scientific_name": "Puccinia sorghi",
+      "status": "Diseased",
+      "severity": "Moderate",
+      "description": "The surface of the leaves is covered with dense spots, with a reddish brown color. Corn rust mainly occurs on maize leaves and can also infect leaf sheaths, stems, and bracts.",
+      "visual_symptoms": [
+        "The surface of the leaves is covered with dense spots, with a reddish brown color.",
+        "Corn rust mainly occurs on maize leaves and can also infect leaf sheaths, stems, and bracts.",
+        "In the early stage of infection, small pale yellow white spots appear on both sides of the leaves, with yellow halos around them."
+      ],
+      "dataset_text_sample": "It is evident from the image that the surface of the leaves is covered with dense spots, with a reddish brown color. These abnormal situations are likely caused by Corn rust. Corn rust mainly occurs on maize leaves and can also infect leaf sheaths, stems, and bracts. In the early stage of infection, small pale yellow white spots appear on both sides of the leaves, with yellow halos around them. La...",
+      "remedies": {
+        "organic": [
+          "Prioritize rust-resistant corn hybrids in future plantings and stagger planting dates to avoid peak spore arrival.",
+          "Avoid excessive nitrogen fertilization, which promotes dense, humid canopies favorable to rust pustules."
+        ],
+        "sanitation": [
+          "Scout lower and mid-canopy leaves regularly during cool, humid weather to catch early pustule development.",
+          "Till or compost heavily infected crop residue after harvest where compatible with soil conservation practices."
+        ],
+        "chemical": [
+          "For susceptible sweet corn or high-value seed fields exceeding economic thresholds, apply an extension-recommended strobilurin (QoI) or triazole (DMI) fungicide.",
+          "Avoid unnecessary late-season sprays once the crop approaches physiological maturity."
+        ]
+      },
+      "recommendations": [
+        "[Sanitation] Scout lower and mid-canopy leaves regularly during cool, humid weather to catch early pustule development.",
+        "[Sanitation] Till or compost heavily infected crop residue after harvest where compatible with soil conservation practices.",
+        "[Organic / Cultural] Prioritize rust-resistant corn hybrids in future plantings and stagger planting dates to avoid peak spore arrival.",
+        "[Organic / Cultural] Avoid excessive nitrogen fertilization, which promotes dense, humid canopies favorable to rust pustules.",
+        "[Chemical / Extension] For susceptible sweet corn or high-value seed fields exceeding economic thresholds, apply an extension-recommended strobilurin (QoI) or triazole (DMI) fungicide.",
+        "[Chemical / Extension] Avoid unnecessary late-season sprays once the crop approaches physiological maturity."
+      ]
+    },
+    "Healthy": {
+      "plant": "Plant Leaf (Healthy)",
+      "disease": "Healthy — No Disease Detected",
+      "scientific_name": "No pathogen detected",
+      "status": "Healthy",
+      "severity": "Low",
+      "description": "The leaves in this picture show a Healthy state without any signs of birth disease. The leaves in this picture are Healthy and there are no diseases present.",
+      "visual_symptoms": [
+        "The leaves in this picture show a Healthy state without any signs of birth disease.",
+        "The leaves in this picture are Healthy and there are no diseases present.",
+        "The observation results show that there is no suspicious withering of the plant leaves in this picture, showing a healthy state."
+      ],
+      "dataset_text_sample": "Based on observation, the leaves in this picture show a Healthy state without any signs of birth disease.",
+      "remedies": {
+        "organic": [
+          "Maintain consistent root-zone watering and balanced organic nutrition to sustain natural disease resistance.",
+          "Encourage beneficial insects and soil biodiversity with compost mulch."
+        ],
+        "sanitation": [
+          "Keep garden tools clean and inspect foliage periodically for early spots, curling, or pests.",
+          "Avoid overhead evening irrigation to keep leaf surfaces dry overnight."
+        ],
+        "chemical": [
+          "No fungicide or pesticide treatment is needed for healthy foliage.",
+          "Avoid preventive broad-spectrum sprays unless local disease pressure warrants protection."
+        ]
+      },
+      "recommendations": [
+        "[Sanitation] Keep garden tools clean and inspect foliage periodically for early spots, curling, or pests.",
+        "[Sanitation] Avoid overhead evening irrigation to keep leaf surfaces dry overnight.",
+        "[Organic / Cultural] Maintain consistent root-zone watering and balanced organic nutrition to sustain natural disease resistance.",
+        "[Organic / Cultural] Encourage beneficial insects and soil biodiversity with compost mulch.",
+        "[Chemical / Extension] No fungicide or pesticide treatment is needed for healthy foliage.",
+        "[Chemical / Extension] Avoid preventive broad-spectrum sprays unless local disease pressure warrants protection."
+      ]
+    },
+    "Leaf Blight Of Grape": {
+      "plant": "Grape",
+      "disease": "Leaf Blight of Grape (Isariopsis Leaf Spot)",
+      "scientific_name": "Pseudocercospora vitis",
+      "status": "Diseased",
+      "severity": "Moderate",
+      "description": "Some dark spots on the leaves with clear boundaries. Symptoms of Leaf Blight of Grape: In the early stage of the disease, the leaf first turns yellow, and the yellow part gradually turns brown and necrotic.",
+      "visual_symptoms": [
+        "Some dark spots on the leaves with clear boundaries.",
+        "Symptoms of Leaf Blight of Grape: In the early stage of the disease, the leaf first turns yellow, and the yellow part gradually turns brown and necrotic.",
+        "Expanding locally to the entire leaf vein, presenting brown to reddish brown leaf edge lesions with wavy edges and darker colors."
+      ],
+      "dataset_text_sample": "You can see some dark spots on the leaves with clear boundaries. These spots may be caused by Leaf blight of grape. Symptoms of Leaf Blight of Grape: In the early stage of the disease, the leaf first turns yellow, and the yellow part gradually turns brown and necrotic. Expanding locally to the entire leaf vein, presenting brown to reddish brown leaf edge lesions with wavy edges and darker colors....",
+      "remedies": {
+        "organic": [
+          "Apply copper hydroxide or Bordeaux-style organic copper sprays preventively during humid weather, following label pre-harvest intervals.",
+          "Train and prune vines to maximize sunlight penetration and airflow through the canopy."
+        ],
+        "sanitation": [
+          "Prune out heavily blighted leaves and collect fallen leaf litter after leaf drop to reduce overwintering fungi.",
+          "Keep weeds controlled beneath vines to reduce lower-canopy humidity."
+        ],
+        "chemical": [
+          "Apply registered protectant or systemic grape fungicides (e.g., mancozeb or triazole-based programs) per local viticulture guidelines when wet conditions persist.",
+          "Alternate modes of action across consecutive sprays."
+        ]
+      },
+      "recommendations": [
+        "[Sanitation] Prune out heavily blighted leaves and collect fallen leaf litter after leaf drop to reduce overwintering fungi.",
+        "[Sanitation] Keep weeds controlled beneath vines to reduce lower-canopy humidity.",
+        "[Organic / Cultural] Apply copper hydroxide or Bordeaux-style organic copper sprays preventively during humid weather, following label pre-harvest intervals.",
+        "[Organic / Cultural] Train and prune vines to maximize sunlight penetration and airflow through the canopy.",
+        "[Chemical / Extension] Apply registered protectant or systemic grape fungicides (e.g., mancozeb or triazole-based programs) per local viticulture guidelines when wet conditions persist.",
+        "[Chemical / Extension] Alternate modes of action across consecutive sprays."
+      ]
+    },
+    "Lycorma Delicatula": {
+      "plant": "Multiple Woody Hosts (Grape, Fruit & Ornamental Trees)",
+      "disease": "Spotted Lanternfly Infestation",
+      "scientific_name": "Lycorma delicatula",
+      "status": "Pest Detected",
+      "severity": "High",
+      "description": "Lycorma delicatula adults have a body length of 15 to 25 millimeters, wings spread 40 to 50 millimeters, and a grayish brown color throughout their body; The front wings are leathery, with about two - thirds of the base being light brown, and the wing surface has about 20 black spots; About one - third of the ends are dark brown; The hind wings are membranous, with a bright red base and black spots; Black at the end. The surface of the body wings is coated with white wax powder.",
+      "visual_symptoms": [
+        "Lycorma delicatula adults have a body length of 15 to 25 millimeters, wings spread 40 to 50 millimeters, and a grayish brown color throughout their body; The front wings are leathery, with about two - thirds of the base being light brown, and the wing surface has about 20 black spots; About one - third of the ends are dark brown; The hind wings are membranous, with a bright red base and black spots; Black at the end.",
+        "The surface of the body wings is coated with white wax powder.",
+        "The head curls upwards, forming a short protrusion."
+      ],
+      "dataset_text_sample": "Based on observation, I confirm that this is Lycorma delicatula. Lycorma delicatula adults have a body length of 15 to 25 millimeters, wings spread 40 to 50 millimeters, and a grayish brown color throughout their body; The front wings are leathery, with about two - thirds of the base being light brown, and the wing surface has about 20 black spots; About one - third of the ends are dark brown; The...",
+      "remedies": {
+        "organic": [
+          "Scrape and destroy overwintering egg masses (coated in gray mud-like secretion) into rubbing alcohol or hand sanitizer during fall and winter.",
+          "Use wildlife-safe sticky/circle trunk traps and insecticidal soap or neem oil sprays on early instar nymphs."
+        ],
+        "sanitation": [
+          "Check vehicles, firewood, outdoor furniture, and nursery stock before moving them out of quarantined areas.",
+          "Remove preferred invasive host trees such as Tree of Heaven (Ailanthus altissima) where permitted, and clean honeydew/sooty mold residue."
+        ],
+        "chemical": [
+          "Report sightings to state or local agriculture authorities if Spotted Lanternfly is newly detected in your region.",
+          "For severe vineyard or orchard infestations, consult extension specialists for targeted contact or systemic insecticide options (avoiding applications during bloom to protect pollinators)."
+        ]
+      },
+      "recommendations": [
+        "[Sanitation] Check vehicles, firewood, outdoor furniture, and nursery stock before moving them out of quarantined areas.",
+        "[Sanitation] Remove preferred invasive host trees such as Tree of Heaven (Ailanthus altissima) where permitted, and clean honeydew/sooty mold residue.",
+        "[Organic / Cultural] Scrape and destroy overwintering egg masses (coated in gray mud-like secretion) into rubbing alcohol or hand sanitizer during fall and winter.",
+        "[Organic / Cultural] Use wildlife-safe sticky/circle trunk traps and insecticidal soap or neem oil sprays on early instar nymphs.",
+        "[Chemical / Extension] Report sightings to state or local agriculture authorities if Spotted Lanternfly is newly detected in your region.",
+        "[Chemical / Extension] For severe vineyard or orchard infestations, consult extension specialists for targeted contact or systemic insecticide options (avoiding applications during bloom to protect pollinators)."
+      ]
+    },
+    "Tomato Spot Blight": {
+      "plant": "Tomato",
+      "disease": "Tomato Spot Blight (Septoria / Fish-Eye Leaf Spot)",
+      "scientific_name": "Septoria lycopersici",
+      "status": "Diseased",
+      "severity": "Moderate",
+      "description": "Dark brown circular spots on the surface of the leaves in this picture. Tomato spot blight mainly harms leaves, as well as stems and sepals.",
+      "visual_symptoms": [
+        "Dark brown circular spots on the surface of the leaves in this picture.",
+        "Tomato spot blight mainly harms leaves, as well as stems and sepals.",
+        "Leaf disease often starts from the lower part of the plant."
+      ],
+      "dataset_text_sample": "I notice dark brown circular spots on the surface of the leaves in this picture. This may be caused by Tomato spot blight. Tomato spot blight mainly harms leaves, as well as stems and sepals. Leaf disease often starts from the lower part of the plant. At the beginning of the disease, small water soaked circular spots appear on the back of the leaves, followed by circular or nearly circular lesions...",
+      "remedies": {
+        "organic": [
+          "Apply organic copper-based or Bacillus subtilis bio-fungicide sprays at the first sign of lower-leaf spots.",
+          "Mulch beneath tomato plants with clean straw or plastic mulch to block soil splash onto lower foliage."
+        ],
+        "sanitation": [
+          "Remove and discard infected lower leaves promptly (do not compost diseased foliage) and sanitize pruning shears between plants.",
+          "Water only at the base via drip irrigation and practice a 2–3 year rotation away from solanaceous crops."
+        ],
+        "chemical": [
+          "Use a labeled protectant fungicide such as chlorothalonil or mancozeb on a 7–10 day schedule during wet weather, observing pre-harvest intervals.",
+          "Ensure thorough coverage of lower leaf undersides."
+        ]
+      },
+      "recommendations": [
+        "[Sanitation] Remove and discard infected lower leaves promptly (do not compost diseased foliage) and sanitize pruning shears between plants.",
+        "[Sanitation] Water only at the base via drip irrigation and practice a 2–3 year rotation away from solanaceous crops.",
+        "[Organic / Cultural] Apply organic copper-based or Bacillus subtilis bio-fungicide sprays at the first sign of lower-leaf spots.",
+        "[Organic / Cultural] Mulch beneath tomato plants with clean straw or plastic mulch to block soil splash onto lower foliage.",
+        "[Chemical / Extension] Use a labeled protectant fungicide such as chlorothalonil or mancozeb on a 7–10 day schedule during wet weather, observing pre-harvest intervals.",
+        "[Chemical / Extension] Ensure thorough coverage of lower leaf undersides."
+      ]
+    },
+    "Tomato Target Spot": {
+      "plant": "Tomato",
+      "disease": "Tomato Target Spot",
+      "scientific_name": "Corynespora cassiicola",
+      "status": "Diseased",
+      "severity": "Moderate",
+      "description": "Some patches on the leaves, with a lighter central color and a light brown color, surrounded by dark colors and a nearly circular shape. Symptoms of Tomato target spot: On the leaves, the disease first manifests as small necrotic lesions, with a light brown center and dark edges.",
+      "visual_symptoms": [
+        "Some patches on the leaves, with a lighter central color and a light brown color, surrounded by dark colors and a nearly circular shape.",
+        "Symptoms of Tomato target spot: On the leaves, the disease first manifests as small necrotic lesions, with a light brown center and dark edges.",
+        "The symptoms usually start deep in the tomato tree crown."
+      ],
+      "dataset_text_sample": "I have noticed some patches on the leaves, with a lighter central color and a light brown color, surrounded by dark colors and a nearly circular shape. These spots are caused by Tomato target spot. Symptoms of Tomato target spot: On the leaves, the disease first manifests as small necrotic lesions, with a light brown center and dark edges. The symptoms usually start deep in the tomato tree crown....",
+      "remedies": {
+        "organic": [
+          "Apply copper or biological protectant sprays (e.g., Bacillus amyloliquefaciens) early when warm, humid conditions favor spread.",
+          "Increase plant spacing and stake/prune lower suckers to improve inner-canopy ventilation."
+        ],
+        "sanitation": [
+          "Remove heavily spotted lower leaves from the inner crown and clear all plant debris at the end of the season.",
+          "Avoid working in wet tomato foliage to prevent mechanical spore transfer, and rotate crops away from tomatoes/peppers."
+        ],
+        "chemical": [
+          "Apply extension-recommended fungicides targeting Corynespora (such as azoxystrobin, difenoconazole, or chlorothalonil rotations) in high-humidity periods.",
+          "Follow label rotation limits to avoid fungicide resistance."
+        ]
+      },
+      "recommendations": [
+        "[Sanitation] Remove heavily spotted lower leaves from the inner crown and clear all plant debris at the end of the season.",
+        "[Sanitation] Avoid working in wet tomato foliage to prevent mechanical spore transfer, and rotate crops away from tomatoes/peppers.",
+        "[Organic / Cultural] Apply copper or biological protectant sprays (e.g., Bacillus amyloliquefaciens) early when warm, humid conditions favor spread.",
+        "[Organic / Cultural] Increase plant spacing and stake/prune lower suckers to improve inner-canopy ventilation.",
+        "[Chemical / Extension] Apply extension-recommended fungicides targeting Corynespora (such as azoxystrobin, difenoconazole, or chlorothalonil rotations) in high-humidity periods.",
+        "[Chemical / Extension] Follow label rotation limits to avoid fungicide resistance."
+      ]
+    }
+  },
+  "fallbacks": {
+    "low_confidence": {
+      "plant": "Unconfirmed Plant Species",
+      "disease": "Inconclusive Screening Result (Low Confidence < 70%)",
+      "scientific_name": "N/A — Confidence below 70% threshold",
+      "status": "Uncertain",
+      "severity": "Moderate",
+      "description": "The model's prediction confidence is below 70%. The image may contain poor lighting, motion blur, complex background clutter, multiple overlapping symptoms, or a plant condition outside the currently trained classes.",
+      "visual_symptoms": [
+        "Automated screening could not reliably match visual patterns to a known class.",
+        "Consider capturing a sharp, well-lit close-up of a single affected leaf against a plain background."
+      ],
+      "remedies": {
+        "organic": [
+          "Retake the photograph in natural daylight with the affected leaf filling most of the frame.",
+          "Avoid drastic chemical treatments until the condition is confirmed."
+        ],
+        "sanitation": [
+          "Isolate or monitor the plant and inspect nearby leaves for clearer diagnostic symptoms.",
+          "Sanitize pruning tools after handling symptomatic foliage as a precaution."
+        ],
+        "chemical": [
+          "Do not apply targeted pesticides or fungicides based solely on an inconclusive (< 70%) prediction.",
+          "Consult a local agricultural extension office or certified agronomist for confirmation."
+        ]
+      },
+      "recommendations": [
+        "Retake a clear, well-lit close-up photo of a single leaf against a neutral background.",
+        "Compare symptoms on multiple leaves of the same plant rather than relying on one photo.",
+        "Avoid applying targeted chemical sprays until a higher-confidence match or expert review is obtained.",
+        "Consult a local agricultural extension specialist if symptoms worsen or spread."
+      ]
+    },
+    "unknown": {
+      "plant": "Unsupported or Unrecognized Subject",
+      "disease": "Unsupported Class / Non-Leaf Input",
+      "scientific_name": "N/A",
+      "status": "Uncertain",
+      "severity": "Low",
+      "description": "This input could not be matched to any supported plant disease class in the knowledge base. AI screening is limited to the supported crop conditions.",
+      "visual_symptoms": [
+        "No matching visual profile found in the current disease advisory database."
+      ],
+      "remedies": {
+        "organic": [
+          "Upload a close-up photo of a plant leaf from a supported crop."
+        ],
+        "sanitation": [
+          "Monitor plant health and keep tools clean when inspecting symptomatic crops."
+        ],
+        "chemical": [
+          "Seek local agronomic advice before applying any chemical treatment."
+        ]
+      },
+      "recommendations": [
+        "Verify that the uploaded photo clearly shows a plant leaf from a supported crop.",
+        "Ensure the leaf is in focus, well-lit, and free of heavy glare or shadows.",
+        "Consult an agricultural expert for plants or pests not covered by the model."
+      ]
+    }
+  }
+}

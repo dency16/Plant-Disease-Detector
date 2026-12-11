@@ -307,6 +307,11 @@
   color: #b91c1c;
 }
 
+.status-pill.uncertain {
+  background: #fef3c7;
+  color: #b45309;
+}
+
 .confidence-badge {
   font-size: 0.85rem;
   color: var(--text-muted);
@@ -316,6 +321,55 @@
   color: var(--text-main);
   margin-left: 0.3rem;
   font-size: 1rem;
+}
+
+.confidence-section {
+  margin-bottom: 1.25rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+.progress-fill.healthy,
+.progress-fill.high-confidence {
+  background: #16a34a;
+}
+
+.progress-fill.low-confidence {
+  background: #d97706;
+}
+
+.uncertainty-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+  font-size: 0.88rem;
+}
+
+.uncertainty-banner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.uncertainty-banner p {
+  margin-top: 0.25rem;
 }
 
 .detail-item {
@@ -342,6 +396,20 @@
   font-size: 1.25rem;
   font-weight: 600;
   color: #b91c1c;
+}
+
+.disease-name.healthy-text {
+  color: #15803d;
+}
+
+.disease-name.uncertain-text {
+  color: #b45309;
+}
+
+.scientific-name {
+  margin-top: 0.2rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
 }
 
 .severity-tag {
@@ -450,6 +518,50 @@
   font-size: 0.9rem;
   max-width: 320px;
   margin: 0 auto;
+}
+
+.disclaimer-box {
+  margin-top: 1.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.disclaimer-box svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .app-header {
+    padding: 0.85rem 1rem;
+  }
+
+  .header-container {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .main-content {
+    margin: 1.25rem auto;
+    padding: 0 1rem;
+  }
+
+  .intro-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .result-card,
+  .upload-card {
+    padding: 1.15rem;
+  }
 }
 
 /* Footer */
