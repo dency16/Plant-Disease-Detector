@@ -1,10 +1,9 @@
-# Implementation Plan: Plant Type Detection, Medicines & Purchase Links, Login, Scan History & Multilingual UI (EN / GU / HI)
+# Implementation Plan: Plant Type Detection, Medicines & Purchase Links, Login & Scan History
 
 **Target Capabilities**:
 1. **Accurate Plant Type (Species) Detection** — Identify the plant species (e.g., Tomato, Grape, Corn, Citrus, Peach, Apple, Potato) on *both* healthy and diseased leaves, with its own plant confidence score.
 2. **Disease Medicine Recommendations & Purchase Links** — When a disease or pest is detected (with confidence `>= 70%`), display structured treatment medicines (name, active ingredient, category, usage guidance) alongside working purchase links.
 3. **User Authentication & Prediction History** — Register/login flow with persistent user accounts; once logged in, automatically save every scan and display the user's full **Scan History** (with plant, diagnosis, confidence, saved medicines/links, and delete/clear privacy controls).
-4. **Gujarati & Hindi Localization** — Full language switcher (`English` / `ગુજરાતી` / `हिन्दी`) across the React UI, Auth/History pages, and backend disease/medicine advisories.
 
 ---
 
@@ -132,30 +131,13 @@
 
 ---
 
-### Step 7: Add Localization in Gujarati (`gu`) & Hindi (`hi`)
-- **Goal**: Make the entire application — UI controls, diagnosis outputs, symptoms, treatments, medicine notes, and disclaimers — accessible in **English (`en`)**, **Gujarati (`gu`)**, and **Hindi (`hi`)**.
-- **Actions**:
-  1. **Localized Knowledge Base ([backend/app/disease_info.json](file:///d:/Plant/Plant-Disease-Detector/backend/app/disease_info.json) & [backend/app/services/advisory.py](file:///d:/Plant/Plant-Disease-Detector/backend/app/services/advisory.py))**:
-     - Add a `translations` map (`"gu"` and `"hi"`) to every class entry, `low_confidence`/`unknown` fallbacks, medicine `usage_note`/`category`, and the agricultural `disclaimer` in [backend/app/disease_info.json](file:///d:/Plant/Plant-Disease-Detector/backend/app/disease_info.json).
-     - Update `get_disease_advisory(class_name, confidence, lang="en")` in [backend/app/services/advisory.py](file:///d:/Plant/Plant-Disease-Detector/backend/app/services/advisory.py) to return translated `plant`, `disease`, `description`, `visual_symptoms`, `recommendations`, and medicine notes when `lang` is `"gu"` or `"hi"` (with safe fallback to `"en"` for unsupported language codes), while preserving canonical `predicted_class`, `status`, and `severity` codes.
-     - Accept optional `?lang=en|gu|hi` query parameter (or `Accept-Language` header) on `POST /api/predict` and `GET /api/supported-plants` in [backend/app/api/routes.py](file:///d:/Plant/Plant-Disease-Detector/backend/app/api/routes.py).
-  2. **Frontend i18n Dictionaries & Switcher**:
-     - Create `frontend/src/i18n/en.json`, `frontend/src/i18n/gu.json` (ગુજરાતી), and `frontend/src/i18n/hi.json` (हिन्दी) covering all UI strings: header, navigation tabs (`Diagnose`, `History`), Login/Register forms, upload dropzone, loading states, status/severity badges, confidence labels, medicine cards, buy buttons, `< 70%` uncertainty warnings, history controls, and disclaimer.
-     - Create `frontend/src/i18n/LanguageContext.jsx` (`useLanguage()` / `t(key)`) persisted in `localStorage` (`plantcare_lang`), updating `document.documentElement.lang`.
-     - Add a clean `EN | ગુજરાતી | हिन्दी` language selector in [frontend/src/components/Header.jsx](file:///d:/Plant/Plant-Disease-Detector/frontend/src/components/Header.jsx).
-     - Update [frontend/src/services/api.js](file:///d:/Plant/Plant-Disease-Detector/frontend/src/services/api.js) to pass `lang` on `/api/predict` and `/api/supported-plants`, and ensure Gujarati/Devanagari fonts (`Noto Sans Gujarati`, `Noto Sans Devanagari`) render crisply in [frontend/index.html](file:///d:/Plant/Plant-Disease-Detector/frontend/index.html) and [frontend/src/App.css](file:///d:/Plant/Plant-Disease-Detector/frontend/src/App.css).
-- **Deliverable**: Full English, Gujarati, and Hindi experience across UI and diagnostic/treatment advisories.
-
----
-
-### Step 8: Automated Tests & End-to-End Verification
-- **Goal**: Verify plant detection, medicine links, authentication isolation, scan history, and Gujarati/Hindi localization end-to-end.
+### Step 7: Automated Tests & End-to-End Verification
+- **Goal**: Verify plant detection, medicine links, authentication isolation, and scan history end-to-end.
 - **Actions**:
   1. Extend `ml/tests/` and [backend/tests/test_api_integration.py](file:///d:/Plant/Plant-Disease-Detector/backend/tests/test_api_integration.py) to verify:
      - Dual-head model outputs valid `plant` and `disease` probabilities.
      - `POST /api/predict` returns `plant`, `plant_confidence`, and non-empty `medicines` with valid `https://` `purchase_links` on diseased leaves, and `medicines: []` on `Healthy` or `< 70%` low-confidence predictions.
-     - `POST /api/predict?lang=gu` and `?lang=hi` return localized Gujarati/Hindi advisories, and unsupported `?lang=fr` falls back safely to English.
      - Auth flow (`register`, `login`, duplicate email rejection, invalid password `401`, `/api/auth/me`).
      - History isolation (User A cannot read or delete User B's history records; logged-in `/api/predict` auto-saves to `/api/history`; `DELETE /api/history/{id}` and `DELETE /api/history` work cleanly).
-  2. Run `npm run build` in `frontend/` and verify the live workflow (switch language EN/GU/HI -> register/login -> upload leaf -> view localized plant + disease + medicines/links -> view saved scan in History) at `http://localhost:5173/`.
+  2. Run `npm run build` in `frontend/` and verify the live workflow (register/login -> upload leaf -> view plant + disease + medicines/links -> view saved scan in History) at `http://localhost:5173/`.
 - **Deliverable**: All unit and integration tests passing and live app verified.
