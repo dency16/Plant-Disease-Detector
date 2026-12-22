@@ -11,6 +11,10 @@ services:
       CORS_ORIGINS: "http://localhost:5173,http://localhost:8080,http://127.0.0.1:8080"
       MODEL_PATH: "models/plant_disease_model.keras"
       CONFIDENCE_THRESHOLD: "0.70"
+      DATABASE_PATH: "data/plantcare.db"
+      STORE_REGION: "IN"
+    volumes:
+      - backend_data:/workspace/backend/data
 
   frontend:
     build:
@@ -22,3 +26,6 @@ services:
       - "8080:80"
     depends_on:
       - backend
+
+volumes:
+  backend_data:

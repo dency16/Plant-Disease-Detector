@@ -12,6 +12,11 @@ import json
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 
+from ml.plant_taxonomy import (
+    DEFAULT_PLANT_NAMES_PATH,
+    derive_taxonomy,
+    export_plant_mapping,
+)
 from ml.preprocess import (
     DEFAULT_CLASS_NAMES_PATH,
     ImageInput,
@@ -161,15 +166,18 @@ def partition_records(
     records: Sequence[Dict[str, Any]],
     class_key: str = "class",
     image_key: str = "image",
+    text_key: str = "text",
     train_ratio: float = 0.70,
     val_ratio: float = 0.15,
     test_ratio: float = 0.15,
     seed: int = 42,
     deduplicate: bool = True,
     class_names_output: Optional[Union[str, Path]] = None,
+    plant_names_output: Optional[Union[str, Path]] = None,
 ) -> Dict[str, Any]:
     """
-    Deduplicate, perform stratified 70/15/15 partitioning, and map class names to indices.
+    Deduplicate, perform stratified 70/15/15 partitioning, and map both
+    disease classes and plant species to deterministic integer indices.
     """
     working_records = list(records)
     duplicates_removed = 0
@@ -186,6 +194,22 @@ def partition_records(
         class_to_index = build_class_to_index(labels)
     index_to_class = {idx: name for name, idx in class_to_index.items()}
 
+    # Derive plant taxonomy for every record
+    derived_plants: List[Optional[str]] = []
+    for rec in working_records:
+        plant_sp, _, _ = derive_taxonomy(
+            str(rec[class_key]).strip(),
+            paired_text=rec.get(text_key),
+        )
+        derived_plants.append(plant_sp)
+
+    known_plants = [p for p in derived_plants if p is not None]
+    if plant_names_output is not None and known_plants:
+        plant_to_index = export_plant_mapping(known_plants, output_path=plant_names_output)
+    else:
+        plant_to_index = build_class_to_index(known_plants)
+    index_to_plant = {idx: name for name, idx in plant_to_index.items()}
+
     split_indices = stratified_train_val_test_split(
         labels,
         train_ratio=train_ratio,
@@ -199,7 +223,14 @@ def partition_records(
         split_items: List[Dict[str, Any]] = []
         for idx in idxs:
             rec = dict(working_records[idx])
-            rec["label_index"] = class_to_index[str(rec[class_key]).strip()]
+            cls_label = str(rec[class_key]).strip()
+            plant_sp = derived_plants[idx]
+            has_known_plant = plant_sp is not None and plant_sp in plant_to_index
+            rec["label_index"] = class_to_index[cls_label]
+            rec["disease_label_index"] = class_to_index[cls_label]
+            rec["plant_species"] = plant_sp
+            rec["has_known_plant"] = has_known_plant
+            rec["plant_label_index"] = plant_to_index[plant_sp] if has_known_plant else 0
             split_items.append(rec)
         splits[split_name] = split_items
 
@@ -207,10 +238,14 @@ def partition_records(
         "splits": splits,
         "class_to_index": class_to_index,
         "index_to_class": index_to_class,
+        "plant_to_index": plant_to_index,
+        "index_to_plant": index_to_plant,
         "stats": {
             "total_unique": len(working_records),
             "duplicates_removed": duplicates_removed,
             "num_classes": len(class_to_index),
+            "num_plants": len(plant_to_index),
+            "known_plant_samples": len(known_plants),
             "counts": {k: len(v) for k, v in splits.items()},
         },
     }
@@ -227,6 +262,7 @@ def partition_hf_dataset(
     seed: int = 42,
     deduplicate: bool = True,
     class_names_output: Optional[Union[str, Path]] = DEFAULT_CLASS_NAMES_PATH,
+    plant_names_output: Optional[Union[str, Path]] = DEFAULT_PLANT_NAMES_PATH,
 ) -> Dict[str, Any]:
     """
     Collect records from a Hugging Face Dataset or IterableDataset (streaming),
@@ -250,6 +286,7 @@ def partition_hf_dataset(
         seed=seed,
         deduplicate=deduplicate,
         class_names_output=class_names_output,
+        plant_names_output=plant_names_output,
     )
 
 
@@ -261,6 +298,7 @@ def partition_local_image_dir(
     seed: int = 42,
     deduplicate: bool = True,
     class_names_output: Optional[Union[str, Path]] = DEFAULT_CLASS_NAMES_PATH,
+    plant_names_output: Optional[Union[str, Path]] = None,
 ) -> Dict[str, Any]:
     """
     Scan a directory of `<root_dir>/<class_name>/*` images and partition into
@@ -287,6 +325,7 @@ def partition_local_image_dir(
         seed=seed,
         deduplicate=deduplicate,
         class_names_output=class_names_output,
+        plant_names_output=plant_names_output,
     )
 
 

@@ -220,6 +220,66 @@ def build_tf_dataset(
     return ds.prefetch(tf.data.AUTOTUNE)
 
 
+def build_multitask_tf_dataset(
+    images: Sequence[ImageInput],
+    plant_indices: Sequence[int],
+    disease_indices: Sequence[int],
+    plant_weights: Sequence[float],
+    num_plants: int,
+    num_diseases: int,
+    batch_size: int = 32,
+    training: bool = False,
+    shuffle_buffer: int = 1000,
+    seed: int = 42,
+) -> Any:
+    """
+    Create a preprocessed tf.data.Dataset yielding `(x, y_dict, sample_weight_dict)`
+    for dual-head (plant_prediction + disease_prediction) training and evaluation.
+    """
+    import tensorflow as tf
+
+    if not (len(images) == len(plant_indices) == len(disease_indices) == len(plant_weights)):
+        raise ValueError("Input sequences for multitask dataset must have identical lengths.")
+
+    processed_images = np.stack(
+        [preprocess_single_image(img) for img in images],
+        axis=0,
+    ).astype(np.float32)
+
+    y_plant = tf.keras.utils.to_categorical(
+        np.asarray(plant_indices, dtype=np.int32),
+        num_classes=max(2, num_plants),
+    ).astype(np.float32)
+    y_disease = tf.keras.utils.to_categorical(
+        np.asarray(disease_indices, dtype=np.int32),
+        num_classes=num_diseases,
+    ).astype(np.float32)
+
+    w_plant = np.asarray(plant_weights, dtype=np.float32)
+    w_disease = np.ones(len(images), dtype=np.float32)
+
+    ds = tf.data.Dataset.from_tensor_slices(
+        (
+            processed_images,
+            {"plant_prediction": y_plant, "disease_prediction": y_disease},
+            {"plant_prediction": w_plant, "disease_prediction": w_disease},
+        )
+    )
+    if training:
+        ds = ds.shuffle(buffer_size=min(shuffle_buffer, max(1, len(images))), seed=seed)
+
+    ds = ds.batch(batch_size)
+
+    if training:
+        augmentation = build_training_augmentation(seed=seed)
+        ds = ds.map(
+            lambda x, y, w: (tf.clip_by_value(augmentation(x, training=True), -1.0, 1.0), y, w),
+            num_parallel_calls=tf.data.AUTOTUNE,
+        )
+
+    return ds.prefetch(tf.data.AUTOTUNE)
+
+
 def build_class_to_index(classes: Iterable[str]) -> Dict[str, int]:
     """
     Build a deterministic, alphabetically sorted class-to-index mapping.

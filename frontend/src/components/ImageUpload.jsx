@@ -1,7 +1,9 @@
 import React, { useState, useRef } from 'react';
 import { UploadCloud, Image as ImageIcon, X, RefreshCw } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function ImageUpload({ onAnalyze, isLoading }) {
+  const { t } = useLanguage();
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [dragActive, setDragActive] = useState(false);
@@ -11,7 +13,7 @@ export default function ImageUpload({ onAnalyze, isLoading }) {
   const handleFile = (file) => {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      setFileError('Please select a valid image file (JPEG, PNG, or WEBP).');
+      setFileError(t('uploadInvalidFile'));
       return;
     }
     setFileError(null);
@@ -82,11 +84,11 @@ export default function ImageUpload({ onAnalyze, isLoading }) {
             <div className="dropzone-icon">
               <UploadCloud size={48} color="#15803d" />
             </div>
-            <h3>Upload Leaf Photo</h3>
+            <h3>{t('uploadTitle')}</h3>
             <p className="dropzone-hint">
-              Drag & drop your leaf image here, or <span>browse</span>
+              {t('uploadHintPrefix')} <span>{t('uploadBrowse')}</span>
             </p>
-            <span className="file-formats">Supports JPEG, PNG, WEBP</span>
+            <span className="file-formats">{t('uploadFormats')}</span>
           </div>
         ) : (
           <div className="preview-container">
@@ -95,7 +97,7 @@ export default function ImageUpload({ onAnalyze, isLoading }) {
               type="button"
               className="remove-image-btn"
               onClick={handleClear}
-              title="Remove photo"
+              title={t('removePhoto')}
               disabled={isLoading}
             >
               <X size={18} />
@@ -118,12 +120,12 @@ export default function ImageUpload({ onAnalyze, isLoading }) {
             {isLoading ? (
               <>
                 <RefreshCw className="spin" size={20} />
-                <span>Diagnosing Leaf...</span>
+                <span>{t('diagnosing')}</span>
               </>
             ) : (
               <>
                 <ImageIcon size={20} />
-                <span>Run Disease Diagnosis</span>
+                <span>{t('runDiagnosis')}</span>
               </>
             )}
           </button>

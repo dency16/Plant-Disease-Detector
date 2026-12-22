@@ -6,3 +6,4 @@ pillow>=10.4.0
 numpy>=1.26.0
 python-dotenv>=1.0.1
 tensorflow>=2.16.0
+PyJWT>=2.9.0

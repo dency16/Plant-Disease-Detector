@@ -16,7 +16,12 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from ml.data_pipeline import partition_records  # noqa: E402
-from ml.model import build_mobilenetv2_model, unfreeze_for_fine_tuning  # noqa: E402
+from ml.model import (  # noqa: E402
+    build_mobilenetv2_model,
+    build_multitask_mobilenetv2_model,
+    is_multitask_model,
+    unfreeze_for_fine_tuning,
+)
 from ml.train import train_pipeline  # noqa: E402
 
 
@@ -116,6 +121,7 @@ class TestStep4And5Pipeline(unittest.TestCase):
                 weights=None,
                 seed=42,
                 dataset_scope="Synthetic unit-test dataset",
+                multitask=False,
             )
 
             self.assertTrue(export_path.is_file())
@@ -136,6 +142,47 @@ class TestStep4And5Pipeline(unittest.TestCase):
             orig_pred = result["model"].predict(sample_input, verbose=0)
             reloaded_pred = reloaded.predict(sample_input, verbose=0)
             self.assertTrue(np.allclose(orig_pred, reloaded_pred, atol=1e-5))
+
+    def test_multitask_dual_head_training_and_evaluation(self):
+        model = build_multitask_mobilenetv2_model(num_plants=2, num_diseases=3, weights=None)
+        self.assertTrue(is_multitask_model(model))
+        unfreeze_for_fine_tuning(model, unfreeze_top_layers=20, learning_rate=1e-5)
+        self.assertTrue(is_multitask_model(model))
+
+        records = []
+        species_classes = [
+            ("Tomato Target Spot", (200, 40, 40)),
+            ("Corn Rust", (40, 180, 40)),
+            ("Healthy", (40, 60, 200)),
+        ]
+        for cls_name, (r, g, b) in species_classes:
+            for i in range(15):
+                img = Image.new("RGB", (64, 64), color=((r + i) % 255, (g + i) % 255, (b + i) % 255))
+                records.append({"image": img, "class": cls_name})
+
+        partitioned = partition_records(records, seed=42, deduplicate=True)
+        self.assertEqual(set(partitioned["plant_to_index"].keys()), {"Corn", "Tomato"})
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            result = train_pipeline(
+                partitioned,
+                export_model_path=tmp / "dual.keras",
+                checkpoint_path=tmp / "best_dual.keras",
+                artifacts_dir=tmp / "artifacts",
+                report_md_path=tmp / "eval.md",
+                head_epochs=1,
+                fine_tune_epochs=1,
+                unfreeze_top_layers=10,
+                batch_size=8,
+                weights=None,
+                seed=42,
+                dataset_scope="Synthetic dual-head test",
+                multitask=True,
+            )
+            self.assertTrue((tmp / "dual.keras").is_file())
+            self.assertIn("plant_accuracy", result["metrics"])
+            self.assertEqual(result["metrics"]["num_plants"], 2)
 
 
 if __name__ == "__main__":
